@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char text[100];
+
+    printf("Enter Message: ");
+    scanf("%s", text);
+
+    int len = strlen(text);
+    int blockSize = 8;
+
+    int padding = blockSize - (len % blockSize);
+
+    if(padding == 0)
+        padding = blockSize;
+
+    printf("\nOriginal Length = %d", len);
+    printf("\nPadding Added = %d bytes", padding);
+    printf("\nTotal Length = %d\n", len + padding);
+
+    return 0;
+}

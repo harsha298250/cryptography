@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char plaintext[100];
+    char key = 'K';
+    char iv = 'I';
+
+    printf("Enter Plaintext: ");
+    scanf("%s", plaintext);
+
+    printf("Ciphertext: ");
+
+    char prev = iv;
+
+    for(int i = 0; plaintext[i] != '\0'; i++)
+    {
+        char cipher = (plaintext[i] ^ prev) ^ key;
+        printf("%02X", cipher);
+
+        prev = cipher;
+    }
+
+    printf("\n");
+
+    return 0;
+}

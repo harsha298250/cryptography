@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+int main()
+{
+    int shifts[16] =
+    {
+        1,1,2,2,2,2,2,2,
+        1,2,2,2,2,2,2,1
+    };
+
+    printf("DES Key Schedule\n\n");
+
+    printf("Round\tShift\n");
+
+    for(int i = 0; i < 16; i++)
+    {
+        printf("%d\t%d\n", i + 1, shifts[i]);
+    }
+
+    printf("\nEach DES subkey contains:\n");
+    printf("24 bits from left 28-bit half (C)\n");
+    printf("24 bits from right 28-bit half (D)\n");
+
+    return 0;
+}

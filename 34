@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char msg[100];
+
+    printf("Enter Message: ");
+    scanf("%s", msg);
+
+    int len = strlen(msg);
+    int blockSize = 8;
+
+    int padding;
+
+    if(len % blockSize == 0)
+        padding = blockSize;
+    else
+        padding = blockSize - (len % blockSize);
+
+    printf("\nOriginal Length = %d\n", len);
+    printf("Padding Bytes Added = %d\n", padding);
+    printf("Final Length = %d\n", len + padding);
+
+    printf("\nReason:\n");
+    printf("Padding is always added to avoid ambiguity\n");
+    printf("during decryption and padding removal.\n");
+
+    return 0;
+}

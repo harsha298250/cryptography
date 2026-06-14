@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main()
+{
+    printf("RSA Key Leakage Analysis\n\n");
+
+    printf("Private key leaked.\n\n");
+
+    printf("Case 1: Reuse same modulus n\n");
+    printf("Result: NOT SAFE\n\n");
+
+    printf("Case 2: Generate new p, q and new modulus n\n");
+    printf("Result: SAFE\n\n");
+
+    printf("Conclusion:\n");
+    printf("If the private key is leaked, generating only a new public key\n");
+    printf("and private key while keeping the same modulus n is not secure.\n");
+    printf("A completely new RSA key pair with a new modulus n must be generated.\n");
+
+    return 0;
+}

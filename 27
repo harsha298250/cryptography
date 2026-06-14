@@ -1,0 +1,39 @@
+#include <stdio.h>
+
+long long modExp(long long base, long long exp, long long mod)
+{
+    long long result = 1;
+
+    while(exp > 0)
+    {
+        if(exp % 2 == 1)
+            result = (result * base) % mod;
+
+        base = (base * base) % mod;
+        exp /= 2;
+    }
+
+    return result;
+}
+
+int main()
+{
+    long long e, n;
+
+    printf("Enter Public Key (e n): ");
+    scanf("%lld %lld", &e, &n);
+
+    printf("\nRSA Dictionary Table\n");
+    printf("---------------------\n");
+
+    for(int i = 0; i < 26; i++)
+    {
+        long long cipher = modExp(i, e, n);
+
+        printf("%c -> %lld\n", 'A' + i, cipher);
+    }
+
+    printf("\nAttack: Dictionary (Codebook) Attack\n");
+
+    return 0;
+}

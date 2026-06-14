@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char cipher[500];
+    int freq[26] = {0};
+
+    printf("Enter Cipher Text: ");
+    fgets(cipher, sizeof(cipher), stdin);
+
+    for(int i = 0; cipher[i] != '\0'; i++)
+    {
+        if(isalpha(cipher[i]))
+        {
+            freq[toupper(cipher[i]) - 'A']++;
+        }
+    }
+
+    printf("\nLetter Frequencies:\n");
+
+    for(int i = 0; i < 26; i++)
+    {
+        if(freq[i] > 0)
+            printf("%c : %d\n", i + 'A', freq[i]);
+    }
+
+    printf("\nMost frequent letters may correspond to:\n");
+    printf("E, T, A, O, I, N, S, H, R\n");
+
+    return 0;
+}

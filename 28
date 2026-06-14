@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+long long powerMod(long long base, long long exp, long long mod)
+{
+    long long result = 1;
+
+    while(exp > 0)
+    {
+        if(exp % 2 == 1)
+            result = (result * base) % mod;
+
+        base = (base * base) % mod;
+        exp /= 2;
+    }
+
+    return result;
+}
+
+int main()
+{
+    long long q = 23;
+    long long g = 5;
+
+    long long xa, xb;
+
+    printf("Enter Alice Secret Key: ");
+    scanf("%lld", &xa);
+
+    printf("Enter Bob Secret Key: ");
+    scanf("%lld", &xb);
+
+    long long YA = powerMod(g, xa, q);
+    long long YB = powerMod(g, xb, q);
+
+    long long KA = powerMod(YB, xa, q);
+    long long KB = powerMod(YA, xb, q);
+
+    printf("\nAlice Public Value = %lld\n", YA);
+    printf("Bob Public Value = %lld\n", YB);
+
+    printf("\nShared Key at Alice = %lld\n", KA);
+    printf("Shared Key at Bob   = %lld\n", KB);
+
+    printf("\nIf Alice and Bob send xa and xb directly,\n");
+    printf("Eve can read them and compute the key.\n");
+    printf("Hence the protocol becomes insecure.\n");
+
+    return 0;
+}

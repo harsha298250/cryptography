@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main()
+{
+    int message = 100;
+
+    srand(time(NULL));
+
+    int k1 = rand() % 100 + 1;
+    int k2 = rand() % 100 + 1;
+
+    int signature1 = (message + k1) % 997;
+    int signature2 = (message + k2) % 997;
+
+    printf("Message = %d\n\n", message);
+
+    printf("DSA Signature Demonstration\n");
+
+    printf("Random k1 = %d\n", k1);
+    printf("Signature 1 = %d\n\n", signature1);
+
+    printf("Random k2 = %d\n", k2);
+    printf("Signature 2 = %d\n\n", signature2);
+
+    if(signature1 != signature2)
+        printf("Same message generated different signatures.\n");
+
+    printf("\nRSA would produce the same signature for the same message.\n");
+
+    return 0;
+}

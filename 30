@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+int encrypt(int x, int key)
+{
+    return x ^ key;      // simple demonstration encryption
+}
+
+int main()
+{
+    int X, K;
+
+    printf("Enter Message Block X: ");
+    scanf("%d", &X);
+
+    printf("Enter Key K: ");
+    scanf("%d", &K);
+
+    int T = encrypt(X, K);
+
+    int secondBlock = X ^ T;
+
+    int C1 = encrypt(X, K);
+
+    int C2 = encrypt(secondBlock ^ C1, K);
+
+    printf("\nCBC-MAC of X = %d\n", T);
+
+    printf("Second Block (X XOR T) = %d\n", secondBlock);
+
+    printf("CBC-MAC of X || (X XOR T) = %d\n", C2);
+
+    if(T == C2)
+        printf("\nForgery Verified: MAC remains the same.\n");
+
+    return 0;
+}

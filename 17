@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+int main()
+{
+    int keys[16];
+
+    printf("Enter 16 round keys:\n");
+
+    for(int i = 0; i < 16; i++)
+    {
+        scanf("%d", &keys[i]);
+    }
+
+    printf("\nKeys used for DES Decryption:\n");
+
+    for(int i = 15; i >= 0; i--)
+    {
+        printf("K%d = %d\n", i + 1, keys[i]);
+    }
+
+    return 0;
+}

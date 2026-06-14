@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+unsigned char encryptCounter(unsigned char counter,
+                             unsigned char key)
+{
+    return counter ^ key;   
+}
+
+int main()
+{
+    unsigned char key = 125;
+    unsigned char counter = 0;
+
+    unsigned char plaintext[3] = {1, 2, 4};
+    unsigned char ciphertext[3];
+    unsigned char decrypted[3];
+
+    printf("Ciphertext:\n");
+
+    for(int i = 0; i < 3; i++)
+    {
+        unsigned char keystream =
+            encryptCounter(counter, key);
+
+        ciphertext[i] =
+            plaintext[i] ^ keystream;
+
+        printf("%u ", ciphertext[i]);
+
+        counter++;
+    }
+
+    printf("\n");
+
+    counter = 0;
+
+    printf("Recovered Plaintext:\n");
+
+    for(int i = 0; i < 3; i++)
+    {
+        unsigned char keystream =
+            encryptCounter(counter, key);
+
+        decrypted[i] =
+            ciphertext[i] ^ keystream;
+
+        printf("%u ", decrypted[i]);
+
+        counter++;
+    }
+
+    printf("\n");
+
+    return 0;
+}

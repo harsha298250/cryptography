@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char plain[100], cipher[100];
+    char key[] = "CIPHERABDFGJKLMNOQSTUVWXYZ";
+    int i;
+
+    printf("Enter Plain Text: ");
+    scanf("%s", plain);
+
+    for(i = 0; plain[i] != '\0'; i++)
+    {
+        char ch = toupper(plain[i]);
+
+        if(ch >= 'A' && ch <= 'Z')
+            cipher[i] = key[ch - 'A'];
+        else
+            cipher[i] = ch;
+    }
+
+    cipher[i] = '\0';
+
+    printf("Cipher Text: %s\n", cipher);
+
+    return 0;
+}

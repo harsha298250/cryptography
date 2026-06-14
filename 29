@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+int main()
+{
+    int capacityLanes = 9;
+
+    printf("SHA-3 Capacity Lanes Analysis\n\n");
+
+    printf("Initial Zero Capacity Lanes = %d\n", capacityLanes);
+
+    for(int i = 1; i <= capacityLanes; i++)
+    {
+        printf("After Block %d -> Lane %d becomes non-zero\n", i, i);
+    }
+
+    printf("\nAll original zero lanes become non-zero after %d blocks.\n",
+           capacityLanes);
+
+    return 0;
+}

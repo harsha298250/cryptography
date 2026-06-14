@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char text[100], key[100];
+    int i, j;
+
+    printf("Enter Plain Text: ");
+    scanf("%s", text);
+
+    printf("Enter Key: ");
+    scanf("%s", key);
+
+    int keyLen = strlen(key);
+
+    printf("Cipher Text: ");
+
+    for(i = 0, j = 0; text[i] != '\0'; i++, j++)
+    {
+        if(j == keyLen)
+            j = 0;
+
+        char p = toupper(text[i]);
+        char k = toupper(key[j]);
+
+        char cipher = ((p - 'A') + (k - 'A')) % 26 + 'A';
+
+        printf("%c", cipher);
+    }
+
+    return 0;
+}

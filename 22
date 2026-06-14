@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+unsigned char encrypt(unsigned char p, unsigned char key)
+{
+    return p ^ key;   // simplified S-DES operation
+}
+
+unsigned char decrypt(unsigned char c, unsigned char key)
+{
+    return c ^ key;
+}
+
+int main()
+{
+    unsigned char iv = 170;      
+    unsigned char key = 125;    
+
+    unsigned char p1 = 1;       
+    unsigned char p2 = 35;      
+
+    unsigned char c1, c2;
+    unsigned char d1, d2;
+
+    c1 = encrypt(p1 ^ iv, key);
+    c2 = encrypt(p2 ^ c1, key);
+
+    printf("Cipher Blocks:\n");
+    printf("%u %u\n", c1, c2);
+
+    d1 = decrypt(c1, key) ^ iv;
+    d2 = decrypt(c2, key) ^ c1;
+
+    printf("Recovered Plaintext:\n");
+    printf("%u %u\n", d1, d2);
+
+    return 0;
+}

@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char cipher[500];
+
+    printf("Enter Cipher Text (uppercase): ");
+    scanf("%s", cipher);
+
+    char englishFreq[] = "ETAOINSHRDLU";
+
+    printf("\nTop 10 Possible Plaintexts:\n\n");
+
+    for(int shift = 0; shift < 10; shift++)
+    {
+        printf("Candidate %d : ", shift + 1);
+
+        for(int i = 0; cipher[i] != '\0'; i++)
+        {
+            if(isalpha(cipher[i]))
+            {
+                char ch = cipher[i] - shift;
+
+                if(ch < 'A')
+                    ch += 26;
+
+                printf("%c", ch);
+            }
+            else
+            {
+                printf("%c", cipher[i]);
+            }
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}

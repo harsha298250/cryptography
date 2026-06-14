@@ -1,0 +1,12 @@
+#include <stdio.h>
+
+int main()
+{
+    printf("Total possible Playfair keys = 25!\n");
+    printf("Approximate value = 2^84\n");
+
+    printf("\nConsidering equivalent keys:\n");
+    printf("Effectively unique keys ≈ 2^70\n");
+
+    return 0;
+}

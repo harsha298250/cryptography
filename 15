@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char cipher[100];
+
+    printf("Enter Cipher Text: ");
+    scanf("%s", cipher);
+
+    printf("\nPossible Plaintexts:\n\n");
+
+    for(int key = 0; key < 26; key++)
+    {
+        printf("Key %2d : ", key);
+
+        for(int i = 0; cipher[i] != '\0'; i++)
+        {
+            char ch = cipher[i];
+
+            if(ch >= 'A' && ch <= 'Z')
+                printf("%c", ((ch - 'A' - key + 26) % 26) + 'A');
+
+            else if(ch >= 'a' && ch <= 'z')
+                printf("%c", ((ch - 'a' - key + 26) % 26) + 'a');
+
+            else
+                printf("%c", ch);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}

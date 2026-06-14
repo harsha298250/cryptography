@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+int gcd(int a, int b)
+{
+    while(b != 0)
+    {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+int main()
+{
+    int M, n;
+
+    printf("Enter plaintext block M: ");
+    scanf("%d", &M);
+
+    printf("Enter modulus n: ");
+    scanf("%d", &n);
+
+    int g = gcd(M, n);
+
+    printf("gcd(M,n) = %d\n", g);
+
+    if(g > 1)
+    {
+        printf("Common factor found!\n");
+        printf("RSA modulus can be factorized.\n");
+        printf("This may lead to recovery of the private key.\n");
+    }
+    else
+    {
+        printf("No useful factor found.\n");
+    }
+
+    return 0;
+}

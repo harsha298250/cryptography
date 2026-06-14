@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+unsigned char generateSubkey(unsigned char key,
+                             unsigned char Rb)
+{
+    if(key & 0x80)
+        return (key << 1) ^ Rb;
+    else
+        return (key << 1);
+}
+
+int main()
+{
+    unsigned char L, K1, K2;
+
+    printf("Enter L (0-255): ");
+    scanf("%hhu", &L);
+
+    unsigned char Rb = 0x1B;   // 64-bit CMAC constant
+
+    K1 = generateSubkey(L, Rb);
+    K2 = generateSubkey(K1, Rb);
+
+    printf("\nCMAC Constant (64-bit) = 0x1B\n");
+    printf("CMAC Constant (128-bit)= 0x87\n");
+
+    printf("\nK1 = %u\n", K1);
+    printf("K2 = %u\n", K2);
+
+    return 0;
+}

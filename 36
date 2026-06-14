@@ -1,0 +1,74 @@
+#include <stdio.h>
+#include <string.h>
+
+int gcd(int a, int b)
+{
+    while(b)
+    {
+        int t = b;
+        b = a % b;
+        a = t;
+    }
+    return a;
+}
+
+int modInverse(int a)
+{
+    for(int i = 1; i < 26; i++)
+    {
+        if((a * i) % 26 == 1)
+            return i;
+    }
+    return -1;
+}
+
+int main()
+{
+    char text[100];
+    char cipher[100];
+    char plain[100];
+
+    int a, b;
+
+    printf("Enter Plain Text (UPPERCASE): ");
+    scanf("%s", text);
+
+    printf("Enter a: ");
+    scanf("%d", &a);
+
+    printf("Enter b: ");
+    scanf("%d", &b);
+
+    if(gcd(a,26) != 1)
+    {
+        printf("\nInvalid value of a.\n");
+        printf("Affine cipher is not one-to-one.\n");
+        return 0;
+    }
+
+    int n = strlen(text);
+
+    for(int i = 0; i < n; i++)
+    {
+        int p = text[i] - 'A';
+        cipher[i] = ((a * p + b) % 26) + 'A';
+    }
+
+    cipher[n] = '\0';
+
+    printf("\nCipher Text: %s\n", cipher);
+
+    int aInv = modInverse(a);
+
+    for(int i = 0; i < n; i++)
+    {
+        int c = cipher[i] - 'A';
+        plain[i] = (aInv * (c - b + 26)) % 26 + 'A';
+    }
+
+    plain[n] = '\0';
+
+    printf("Decrypted Text: %s\n", plain);
+
+    return 0;
+}

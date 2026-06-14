@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+int main()
+{
+    printf("ECB Mode:\n");
+    printf("Error in C1 affects only P1.\n\n");
+
+    printf("CBC Mode:\n");
+    printf("Error in C1 affects P1 and P2 only.\n\n");
+
+    printf("If source P1 contains an error:\n");
+    printf("The error propagates through all subsequent ciphertext blocks.\n");
+    printf("All following plaintext blocks may be affected after decryption.\n");
+
+    return 0;
+}
